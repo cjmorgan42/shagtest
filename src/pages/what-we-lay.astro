@@ -5,13 +5,16 @@ import Photo from '../components/Photo.astro';
 import Stripes from '../components/Stripes.astro';
 import InfoCard from '../components/InfoCard.astro';
 import CtaBand from '../components/CtaBand.astro';
+import carpetImg from '../assets/images/carpet.jpg';
+import hardwoodImg from '../assets/images/hardwood.jpg';
+import shuttersImg from '../assets/images/shutters.jpg';
 
 const sections = [
   {
     id: 'carpet',
     alt: true,
     photoFirst: true,
-    src: '/images/carpet.jpg',
+    src: carpetImg,
     imgAlt: 'Close-up of cream loop-pile carpet',
     eyebrow: 'Carpet',
     heading: 'Go deep.',
@@ -29,7 +32,7 @@ const sections = [
     id: 'flooring',
     alt: false,
     photoFirst: false,
-    src: '/images/hardwood.jpg',
+    src: hardwoodImg,
     imgAlt: 'Herringbone hardwood floor in warm brown',
     eyebrow: 'Flooring',
     heading: 'Hard, and built to last.',
@@ -41,7 +44,7 @@ const sections = [
     id: 'shutters',
     alt: true,
     photoFirst: true,
-    src: '/images/shutters.jpg',
+    src: shuttersImg,
     imgAlt: 'White plantation shutters with light coming through',
     eyebrow: 'Shutters',
     heading: 'A little privacy.',

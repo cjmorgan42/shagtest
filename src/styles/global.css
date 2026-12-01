@@ -44,8 +44,8 @@
   --radius-pill: 999px;
 
   /* Fonts */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
 }
 
 *,
@@ -219,6 +219,13 @@ a {
 }
 .rule-list--roomy li {
   padding: var(--spacing-md) 0;
+}
+
+/* Photos and photo placeholders */
+.photo {
+  width: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
 }
 
 /* Shutter reveal: photos open in horizontal slats, like shutters, when scrolled into view.

@@ -1,10 +1,35 @@
 ---
-const { src, alt = '', note = 'Photo', height = 300, tone = 'warm' } = Astro.props;
+import { Image } from 'astro:assets';
+
+// Pass an imported image as `src` and Astro builds several sizes in WebP,
+// so each device downloads only what it needs. Set `priority` on the one
+// image that is visible first, so the browser fetches it early.
+const {
+  src,
+  alt = '',
+  note = 'Photo',
+  height = 300,
+  tone = 'warm',
+  priority = false,
+  sizes = '(max-width: 900px) 100vw, 640px',
+} = Astro.props;
 ---
 
 {
   src ? (
-    <img class="photo reveal-shutter" data-reveal src={src} alt={alt} style={`height:${height}px`} />
+    <Image
+      class="photo reveal-shutter"
+      data-reveal
+      src={src}
+      alt={alt}
+      widths={[400, 640, 960, 1280]}
+      sizes={sizes}
+      format="webp"
+      quality={72}
+      style={`height:${height}px`}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
   ) : (
     <div class:list={['photo', 'photo--empty', `photo--${tone}`]} style={`height:${height}px`}>
       <span class="label">{note}</span>
@@ -13,11 +38,6 @@ const { src, alt = '', note = 'Photo', height = 300, tone = 'warm' } = Astro.pro
 }
 
 <style>
-  .photo {
-    width: 100%;
-    border-radius: var(--radius-md);
-    object-fit: cover;
-  }
   .photo--empty {
     display: flex;
     align-items: center;

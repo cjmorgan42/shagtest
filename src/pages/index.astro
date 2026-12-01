@@ -8,6 +8,14 @@ import Step from '../components/Step.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Marquee from '../components/Marquee.astro';
+import heroImg from '../assets/images/home-hero.jpg';
+import carpetImg from '../assets/images/carpet.jpg';
+import hardwoodImg from '../assets/images/hardwood.jpg';
+import shuttersImg from '../assets/images/shutters.jpg';
+import floor1 from '../assets/images/floor-1.jpg';
+import floor2 from '../assets/images/floor-2.jpg';
+import floor3 from '../assets/images/floor-3.jpg';
+import floor4 from '../assets/images/floor-4.jpg';
 
 const services = [
   {
@@ -16,7 +24,7 @@ const services = [
     body: "Plush, loop or full shag. We'll help you find your pile.",
     link: 'Get into carpet',
     href: '/what-we-lay/#carpet',
-    src: '/images/carpet.jpg',
+    src: carpetImg,
     alt: 'Close-up of cream loop-pile carpet',
   },
   {
@@ -25,7 +33,7 @@ const services = [
     body: 'Hardwood, laminate, tile and luxury vinyl that can take a pounding from kids, dogs and dinner parties.',
     link: 'Explore flooring',
     href: '/what-we-lay/#flooring',
-    src: '/images/hardwood.jpg',
+    src: hardwoodImg,
     alt: 'Herringbone hardwood floor in warm brown',
   },
   {
@@ -34,7 +42,7 @@ const services = [
     body: 'Open, shut or somewhere in between. You decide who sees what.',
     link: 'See shutters',
     href: '/what-we-lay/#shutters',
-    src: '/images/shutters.jpg',
+    src: shuttersImg,
     alt: 'White plantation shutters with light coming through',
   },
 ];
@@ -64,10 +72,10 @@ const steps = [
 ];
 
 const gallery = [
-  { src: '/images/floor-1.jpg', alt: 'Herringbone wood-look floor in a living room with an armchair and dresser' },
-  { src: '/images/floor-2.jpg', alt: 'Dark carpet tile in an office with a glass-walled room' },
-  { src: '/images/floor-3.jpg', alt: 'Grey carpet in an office lounge with a large planter' },
-  { src: '/images/floor-4.jpg', alt: 'Beige carpet in an empty living room with a brick fireplace' },
+  { src: floor1, alt: 'Herringbone wood-look floor in a living room with an armchair and dresser' },
+  { src: floor2, alt: 'Dark carpet tile in an office with a glass-walled room' },
+  { src: floor3, alt: 'Grey carpet in an office lounge with a large planter' },
+  { src: floor4, alt: 'Beige carpet in an empty living room with a brick fireplace' },
 ];
 
 const reviews = [
@@ -109,9 +117,10 @@ const reviews = [
         </div>
       </div>
       <Photo
-        src="/images/home-hero.jpg"
+        src={heroImg}
         alt="Two people lying on a patterned rug, smiling"
         height={600}
+        priority
       />
     </div>
   </section>
@@ -160,7 +169,7 @@ const reviews = [
         <a class="link" href="/#work">See all our work</a>
       </div>
       <div class="grid-4">
-        {gallery.map((g) => <Photo src={g.src} alt={g.alt} height={340} />)}
+        {gallery.map((g) => <Photo src={g.src} alt={g.alt} height={340} sizes="(max-width: 900px) 50vw, 310px" />)}
       </div>
     </div>
   </section>

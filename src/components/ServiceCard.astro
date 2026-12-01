@@ -5,7 +5,7 @@ const { eyebrow, title, body, link, href, src, alt } = Astro.props;
 ---
 
 <article class="card">
-  <Photo src={src} alt={alt} height={240} />
+  <Photo src={src} alt={alt} height={240} sizes="(max-width: 900px) 100vw, 400px" />
   <div class="content">
     <span class="label text-accent">{eyebrow}</span>
     <h3 class="heading-m">{title}</h3>
