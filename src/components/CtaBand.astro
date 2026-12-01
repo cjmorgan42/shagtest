@@ -15,11 +15,42 @@ const {
 
 <style>
   .cta {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-md);
     background: var(--color-bg-alt);
     text-align: center;
+  }
+  .cta > :global(*) {
+    position: relative;
+  }
+
+  /* Slow 70s sunburst turning behind the heading. */
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1500px;
+    height: 1500px;
+    margin: -750px 0 0 -750px;
+    background: repeating-conic-gradient(from 0deg, var(--gold) 0deg 6deg, transparent 6deg 12deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0, transparent 62%);
+    mask-image: radial-gradient(circle, #000 0, transparent 62%);
+    opacity: 0.2;
+    animation: spin 160s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta::before {
+      animation: none;
+    }
   }
 </style>

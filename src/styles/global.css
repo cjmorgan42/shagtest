@@ -221,6 +221,41 @@ a {
   padding: var(--spacing-md) 0;
 }
 
+/* Shutter reveal: photos open in horizontal slats, like shutters, when scrolled into view.
+   The .js class is added by a script in the page head, so without JavaScript photos just show. */
+@property --slat {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 44px;
+}
+.js .reveal-shutter {
+  --slat: 0px;
+  -webkit-mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0,
+    #000 var(--slat),
+    transparent var(--slat),
+    transparent 44px
+  );
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0,
+    #000 var(--slat),
+    transparent var(--slat),
+    transparent 44px
+  );
+  transition: --slat 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal-shutter.is-in {
+  --slat: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-shutter {
+    --slat: 44px;
+    transition: none;
+  }
+}
+
 @media (max-width: 900px) {
   .section {
     padding-block: var(--spacing-xl);

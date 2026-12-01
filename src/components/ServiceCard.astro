@@ -23,6 +23,22 @@ const { eyebrow, title, body, link, href, src, alt } = Astro.props;
     background: var(--color-bg-card);
     border: 2px solid var(--color-border-default);
     border-radius: var(--radius-md);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  /* Print-style offset shadow, like a misregistered poster. */
+  .card:hover {
+    transform: translate(-4px, -4px) rotate(-0.6deg);
+    box-shadow: 8px 8px 0 var(--color-border-default);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
   }
   .content {
     display: flex;

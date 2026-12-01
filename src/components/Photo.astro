@@ -4,7 +4,7 @@ const { src, alt = '', note = 'Photo', height = 300, tone = 'warm' } = Astro.pro
 
 {
   src ? (
-    <img class="photo" src={src} alt={alt} style={`height:${height}px`} loading="lazy" />
+    <img class="photo reveal-shutter" data-reveal src={src} alt={alt} style={`height:${height}px`} />
   ) : (
     <div class:list={['photo', 'photo--empty', `photo--${tone}`]} style={`height:${height}px`}>
       <span class="label">{note}</span>

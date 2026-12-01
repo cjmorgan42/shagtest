@@ -1,0 +1,66 @@
+---
+// Slow vintage ticker. Decorative, so it is hidden from screen readers.
+const items = ['Carpet', 'Flooring', 'Shutters', 'Since 1968', 'Free estimates'];
+const row = [...items, ...items, ...items];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {
+      [0, 1].map(() => (
+        <div class="group">
+          {row.map((item) => (
+            <span class="item">
+              {item}
+              <span class="star">✦</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding: 20px 0;
+    background: var(--color-bg-inverse);
+    color: var(--color-text-highlight);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 60s linear infinite;
+  }
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+  .group {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    font: 900 28px / 1 var(--font-display);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .star {
+    font-size: 16px;
+    color: var(--color-text-accent);
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

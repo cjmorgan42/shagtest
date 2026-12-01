@@ -1,4 +1,4 @@
-<div class="stripes" aria-hidden="true">
+<div class="stripes" aria-hidden="true" data-reveal>
   <span class="s1"></span>
   <span class="s2"></span>
   <span class="s3"></span>
@@ -17,5 +17,27 @@
   }
   .s3 {
     background: var(--color-bg-photo-green);
+  }
+
+  /* The stripes draw across the page, one after another, when scrolled into view. */
+  :global(.js) .stripes span {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.js) .stripes .s2 {
+    transition-delay: 0.14s;
+  }
+  :global(.js) .stripes .s3 {
+    transition-delay: 0.28s;
+  }
+  :global(.js) .stripes.is-in span {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .stripes span {
+      transform: none;
+      transition: none;
+    }
   }
 </style>
