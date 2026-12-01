@@ -1,0 +1,51 @@
+<footer class="footer">
+  <div class="brand">
+    <span class="logo">Shag</span>
+    <span class="body-m">Carpet. Flooring. Shutters.</span>
+  </div>
+  <div class="col">
+    <span class="label text-highlight">Visit</span>
+    <span>[STREET ADDRESS]</span>
+    <span>[CITY, STATE]</span>
+    <span>[PHONE]</span>
+  </div>
+  <div class="col">
+    <span class="label text-highlight">Hours</span>
+    <span>[SHOWROOM HOURS]</span>
+  </div>
+  <div class="col">
+    <span class="label text-highlight">Explore</span>
+    <a href="/what-we-lay/">What we lay</a>
+    <a href="/estimate/">Get an estimate</a>
+    <a href="/#work">Our work</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl) clamp(20px, 5.5vw, var(--spacing-page));
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+  .brand,
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  .logo {
+    font: 900 72px / 1 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-text-highlight);
+  }
+  .col a {
+    text-decoration: none;
+  }
+  .col a:hover {
+    text-decoration: underline;
+  }
+</style>

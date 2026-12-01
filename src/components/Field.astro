@@ -1,0 +1,36 @@
+---
+const { label, name, type = 'text', multiline = false } = Astro.props;
+---
+
+<div class="field">
+  <label for={name}>{label}</label>
+  {multiline ? <textarea id={name} name={name} rows="5"></textarea> : <input id={name} name={name} type={type} />}
+</div>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  label {
+    font: 500 16px / 1 var(--font-body);
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 0 var(--spacing-sm);
+    background: var(--color-bg-page);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    font: 400 17px / 1.5 var(--font-body);
+    color: var(--color-text-primary);
+  }
+  input {
+    height: 52px;
+  }
+  textarea {
+    padding-block: var(--spacing-sm);
+    resize: vertical;
+  }
+</style>

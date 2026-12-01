@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Photo from '../components/Photo.astro';
+import Stripes from '../components/Stripes.astro';
+import InfoCard from '../components/InfoCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const sections = [
+  {
+    id: 'carpet',
+    alt: true,
+    photoFirst: true,
+    src: '/images/carpet.jpg',
+    imgAlt: 'Close-up of cream loop-pile carpet',
+    eyebrow: 'Carpet',
+    heading: 'Go deep.',
+    body: "Carpet is the only floor you want to lie down on. We'll help you find your pile, from tight and tidy to long and unruly.",
+    items: [
+      'Plush and textured',
+      'Loop and pattern',
+      'Shag, obviously',
+      'Stairs and runners',
+      'Remnants, for a quick little room',
+    ],
+    cta: 'Get a carpet estimate',
+  },
+  {
+    id: 'flooring',
+    alt: false,
+    photoFirst: false,
+    src: '/images/hardwood.jpg',
+    imgAlt: 'Herringbone hardwood floor in warm brown',
+    eyebrow: 'Flooring',
+    heading: 'Hard, and built to last.',
+    body: 'Some rooms want something firm. These floors can take a pounding from kids, dogs and dinner parties, and still look good in the morning.',
+    items: ['Hardwood', 'Laminate', 'Tile', 'Luxury vinyl plank (LVP)', 'Luxury vinyl tile (LVT)'],
+    cta: 'Get a flooring estimate',
+  },
+  {
+    id: 'shutters',
+    alt: true,
+    photoFirst: true,
+    src: '/images/shutters.jpg',
+    imgAlt: 'White plantation shutters with light coming through',
+    eyebrow: 'Shutters',
+    heading: 'A little privacy.',
+    body: 'Open, shut or somewhere in between. You decide who sees what, and what the neighbors can only guess at.',
+    items: ['Shutters, made to fit', 'Interior shades', 'Blinds'],
+    cta: 'Get a shutter estimate',
+  },
+];
+
+const extras = [
+  {
+    title: 'Design consultation',
+    body: "Not sure what you like? We'll help you figure out what does it for you.",
+  },
+  {
+    title: 'Installation',
+    body: 'Measured twice, laid once. We move the furniture and put it all back.',
+  },
+  {
+    title: 'Aftercare',
+    body: "We'll show you how to keep it looking fresh, and we still call afterwards.",
+  },
+];
+---
+
+<Base title="What we lay | Shag">
+  <section class="section">
+    <div class="wrap stack">
+      <span class="label text-accent">What we lay</span>
+      <h1 class="display-l measure-wide">Soft, hard, or just enough to cover up.</h1>
+      <p class="body-l text-secondary measure">
+        Carpet, hard flooring and window coverings, chosen with you and installed by us. Tell us what
+        you're into and we'll take it from there.
+      </p>
+    </div>
+  </section>
+
+  <Stripes />
+
+  {
+    sections.map((s) => (
+      <section class:list={['section', { 'bg-alt': s.alt }]} id={s.id}>
+        <div class:list={['wrap', 'split', { 'split--flip': !s.photoFirst }]}>
+          <Photo src={s.src} alt={s.imgAlt} height={520} />
+          <div class="stack">
+            <span class="label text-accent">{s.eyebrow}</span>
+            <h2 class="heading-l">{s.heading}</h2>
+            <p class="body-l text-secondary">{s.body}</p>
+            <ul class="rule-list">
+              {s.items.map((item) => (
+                <li class="heading-s">{item}</li>
+              ))}
+            </ul>
+            <div class="actions">
+              <Button href="/estimate/" variant="secondary">
+                {s.cta}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section bg-highlight">
+    <div class="wrap stack-lg">
+      <h2 class="heading-l">We handle the whole thing.</h2>
+      <div class="grid-3">
+        {extras.map((e) => <InfoCard {...e} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="See anything you like?" />
+</Base>
+
+<style>
+  @media (min-width: 901px) {
+    .split--flip > :global(:first-child) {
+      order: 2;
+    }
+  }
+</style>

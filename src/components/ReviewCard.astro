@@ -1,0 +1,26 @@
+---
+const { quote, name } = Astro.props;
+---
+
+<figure class="review">
+  <blockquote class="heading-s">{quote}</blockquote>
+  <figcaption class="body-s text-secondary">{name}</figcaption>
+</figure>
+
+<style>
+  .review {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin: 0;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background: var(--color-bg-card);
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  blockquote {
+    margin: 0;
+    white-space: pre-line;
+  }
+</style>

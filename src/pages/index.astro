@@ -1,0 +1,199 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Photo from '../components/Photo.astro';
+import Stripes from '../components/Stripes.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Step from '../components/Step.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const services = [
+  {
+    eyebrow: 'Carpet',
+    title: 'Go deep.',
+    body: "Plush, loop or full shag. We'll help you find your pile.",
+    link: 'Get into carpet',
+    href: '/what-we-lay/#carpet',
+    src: '/images/carpet.jpg',
+    alt: 'Close-up of cream loop-pile carpet',
+  },
+  {
+    eyebrow: 'Flooring',
+    title: 'Hard, and built to last.',
+    body: 'Hardwood, laminate, tile and luxury vinyl that can take a pounding from kids, dogs and dinner parties.',
+    link: 'Explore flooring',
+    href: '/what-we-lay/#flooring',
+    src: '/images/hardwood.jpg',
+    alt: 'Herringbone hardwood floor in warm brown',
+  },
+  {
+    eyebrow: 'Shutters',
+    title: 'A little privacy.',
+    body: 'Open, shut or somewhere in between. You decide who sees what.',
+    link: 'See shutters',
+    href: '/what-we-lay/#shutters',
+    src: '/images/shutters.jpg',
+    alt: 'White plantation shutters with light coming through',
+  },
+];
+
+const promises = [
+  'Estimates are always free.',
+  'On time, every time.',
+  'Furniture moved, mess gone, no awkward morning after.',
+];
+
+const steps = [
+  {
+    number: '1',
+    title: 'Come feel things.',
+    body: 'Visit the showroom, take your shoes off, and run your hands over everything. Samples go home with you.',
+  },
+  {
+    number: '2',
+    title: 'We size you up.',
+    body: 'We come to your place, measure every room, and give you a straight price. No pressure, no strings.',
+  },
+  {
+    number: '3',
+    title: 'We lay it right.',
+    body: "Our installers take the time it takes. We don't rush, and we don't linger.",
+  },
+];
+
+const gallery = [
+  { src: '/images/floor-1.jpg', alt: 'Herringbone wood-look floor in a living room with an armchair and dresser' },
+  { src: '/images/floor-2.jpg', alt: 'Dark carpet tile in an office with a glass-walled room' },
+  { src: '/images/floor-3.jpg', alt: 'Grey carpet in an office lounge with a large planter' },
+  { src: '/images/floor-4.jpg', alt: 'Beige carpet in an empty living room with a brick fireplace' },
+];
+
+const reviews = [
+  {
+    quote:
+      'I have been buying carpet from Shag since the 70s. The service remains top notch and I aways feel like family when I visit. Service like this is hard to beat.',
+    name: 'Dave H.',
+  },
+  {
+    quote:
+      'Recently had flooring installed with Shag-Rug-La and am elated! Not only was my installer professional and precise, he was beyond kind and respectful while working in my home. My experience was so amazing that I will be now reflooring additional areas in my home!',
+    name: 'Tawny H.',
+  },
+  {
+    quote:
+      'Better service and prices than any large, chain store.\nNeed a small room done? Check out their remnants!! Small company with local pride and service. It’s like having a friend in the carpet business. Give them a try, they won’t disappoint. You get an HONEST opinion and price.',
+    name: 'Chandon J',
+  },
+  {
+    quote:
+      'Warm, kind hearted owners.\nThey treat you right.\nThey get the job done to your satisfaction!\nI love this place...You will too!!',
+    name: 'Silverbullet Corvette',
+  },
+];
+---
+
+<Base title="Shag | Carpet, flooring and shutters">
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack">
+        <span class="label text-accent">Carpet · Flooring · Shutters</span>
+        <h1 class="display-xl">Good in every room.</h1>
+        <p class="body-l text-secondary">
+          Carpet, flooring and shutters for people who care how it feels. Expertly laid since 1968.
+        </p>
+        <div class="actions">
+          <Button href="/estimate/">Get a free estimate</Button>
+          <Button href="/what-we-lay/" variant="secondary">See what we lay</Button>
+        </div>
+      </div>
+      <Photo
+        src="/images/home-hero.jpg"
+        alt="Two people lying on a patterned rug, smiling"
+        height={600}
+      />
+    </div>
+  </section>
+
+  <Stripes />
+
+  <section class="section bg-alt">
+    <div class="wrap stack-lg">
+      <h2 class="heading-l">Three things we do very well.</h2>
+      <div class="grid-3">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-highlight">
+    <div class="wrap split split--top">
+      <div class="stack">
+        <span class="label">Our promise</span>
+        <h2 class="heading-l">We always finish the job.</h2>
+        <p class="body-l">
+          We show up when we say we will, we take our time, and we don't leave until you're satisfied.
+        </p>
+      </div>
+      <ul class="rule-list rule-list--roomy">
+        {promises.map((p) => <li class="heading-s">{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <h2 class="heading-l">How it goes down.</h2>
+      <div class="grid-3 gap-lg">
+        {steps.map((s) => <Step {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt" id="work">
+    <div class="wrap stack-lg">
+      <div class="work-head">
+        <h2 class="heading-l">Before and afterglow.</h2>
+        <a class="link" href="/#work">See all our work</a>
+      </div>
+      <div class="grid-4">
+        {gallery.map((g) => <Photo src={g.src} alt={g.alt} height={340} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-inverse">
+    <div class="wrap stack-lg">
+      <h2 class="heading-l text-highlight">They came back for more.</h2>
+      <div class="grid-2">
+        {reviews.map((r) => <ReviewCard {...r} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <Photo note="Family photo: the original 1968 storefront" height={460} />
+      <div class="stack">
+        <span class="label text-accent">Family-owned since 1968</span>
+        <h2 class="heading-l">Three generations of knowing what feels good underfoot.</h2>
+        <p class="body-l text-secondary">
+          Shag opened in 1968, when carpet was deep and nobody apologized for it. Same family, same
+          standards, a few more options. [FAMILY STORY]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+  }
+</style>

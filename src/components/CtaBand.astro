@@ -1,0 +1,25 @@
+---
+import Button from './Button.astro';
+
+const {
+  heading = 'Ready when you are.',
+  body = 'Estimates are free. So is touching the samples.',
+} = Astro.props;
+---
+
+<section class="cta section">
+  <h2 class="display-l text-accent">{heading}</h2>
+  <p class="body-l">{body}</p>
+  <Button href="/estimate/">Get a free estimate</Button>
+</section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    background: var(--color-bg-alt);
+    text-align: center;
+  }
+</style>

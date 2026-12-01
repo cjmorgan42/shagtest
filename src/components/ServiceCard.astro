@@ -1,0 +1,33 @@
+---
+import Photo from './Photo.astro';
+
+const { eyebrow, title, body, link, href, src, alt } = Astro.props;
+---
+
+<article class="card">
+  <Photo src={src} alt={alt} height={240} />
+  <div class="content">
+    <span class="label text-accent">{eyebrow}</span>
+    <h3 class="heading-m">{title}</h3>
+    <p class="body-m text-secondary">{body}</p>
+    <a class="link" href={href}>{link}</a>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs);
+  }
+</style>

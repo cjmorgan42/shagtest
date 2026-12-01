@@ -1,0 +1,18 @@
+---
+const { question, answer } = Astro.props;
+---
+
+<div class="faq">
+  <h3 class="heading-s">{question}</h3>
+  <p class="body-m text-secondary">{answer}</p>
+</div>
+
+<style>
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) 0;
+    border-top: 2px solid var(--color-border-default);
+  }
+</style>

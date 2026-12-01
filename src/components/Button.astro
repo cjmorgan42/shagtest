@@ -1,0 +1,30 @@
+---
+const { href = '#', variant = 'primary' } = Astro.props;
+---
+
+<a class:list={['btn', `btn--${variant}`]} href={href}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    font: 700 16px / 1 var(--font-body);
+    letter-spacing: 0.02em;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn--primary {
+    background: var(--color-bg-highlight);
+  }
+  .btn--secondary {
+    border-color: var(--color-border-default);
+  }
+</style>

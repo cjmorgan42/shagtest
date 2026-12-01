@@ -1,0 +1,17 @@
+---
+const { number, title, body } = Astro.props;
+---
+
+<div class="step">
+  <span class="display-l text-accent">{number}</span>
+  <h3 class="heading-s">{title}</h3>
+  <p class="body-m text-secondary">{body}</p>
+</div>
+
+<style>
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+</style>

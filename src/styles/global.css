@@ -1,0 +1,239 @@
+/* Design tokens. These mirror the variables in the Shag Figma file. */
+:root {
+  /* Primitives */
+  --cream: #f3ebd8;
+  --sand: #e6d9bc;
+  --off-white: #fffbf2;
+  --brown: #2e1a12;
+  --cocoa: #5a3826;
+  --orange: #c8551b;
+  --gold: #e0a526;
+  --avocado: #6b7a2a;
+  --blush: #e3a995;
+
+  /* Color roles */
+  --color-bg-page: var(--cream);
+  --color-bg-alt: var(--sand);
+  --color-bg-card: var(--off-white);
+  --color-bg-inverse: var(--brown);
+  --color-bg-accent: var(--orange);
+  --color-bg-highlight: var(--gold);
+  --color-bg-photo-warm: var(--blush);
+  --color-bg-photo-green: var(--avocado);
+  --color-text-primary: var(--brown);
+  --color-text-secondary: var(--cocoa);
+  --color-text-inverse: var(--cream);
+  --color-text-accent: var(--orange);
+  --color-text-highlight: var(--gold);
+  --color-border-default: var(--brown);
+  --color-border-inverse: var(--cream);
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+  --spacing-page: 80px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 24px;
+  --radius-lg: 48px;
+  --radius-pill: 999px;
+
+  /* Fonts */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Text styles. Names match the Figma text styles. */
+.display-xl {
+  font: 900 clamp(56px, 7.2vw, 104px) / 0.96 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.display-l {
+  font: 900 clamp(44px, 5vw, 72px) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.heading-l {
+  font: 900 clamp(36px, 3.6vw, 52px) / 1.04 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.heading-m {
+  font: 900 clamp(28px, 2.4vw, 34px) / 1.1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.heading-s {
+  font: 600 24px / 1.2 var(--font-display);
+}
+.body-l {
+  font: 400 20px / 1.5 var(--font-body);
+}
+.body-m {
+  font: 400 17px / 1.5 var(--font-body);
+}
+.body-s {
+  font: 400 14px / 1.5 var(--font-body);
+}
+.label {
+  font: 700 13px / 1.4 var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.link {
+  font: 700 16px / 1 var(--font-body);
+  letter-spacing: 0.02em;
+  color: var(--color-text-accent);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.text-accent {
+  color: var(--color-text-accent);
+}
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+.text-highlight {
+  color: var(--color-text-highlight);
+}
+
+/* Layout helpers */
+.section {
+  padding: var(--spacing-2xl) clamp(20px, 5.5vw, var(--spacing-page));
+}
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+.split--top {
+  align-items: start;
+}
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: var(--spacing-md);
+}
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+.measure {
+  max-width: 680px;
+}
+.measure-wide {
+  max-width: 1000px;
+}
+
+.bg-alt {
+  background: var(--color-bg-alt);
+}
+.bg-highlight {
+  background: var(--color-bg-highlight);
+}
+.bg-inverse {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+/* Ruled list, used for promise points and service lists */
+.rule-list {
+  list-style: none;
+  padding: 0;
+}
+.rule-list li {
+  border-top: 2px solid var(--color-border-default);
+  padding: var(--spacing-sm) 0;
+}
+.rule-list--roomy li {
+  padding: var(--spacing-md) 0;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: var(--spacing-xl);
+  }
+  .split,
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split {
+    gap: var(--spacing-lg);
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

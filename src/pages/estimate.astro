@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Field from '../components/Field.astro';
+import Checkbox from '../components/Checkbox.astro';
+import FaqItem from '../components/FaqItem.astro';
+
+const interests = ['Carpet', 'Flooring', 'Shutters', 'Open to suggestions'];
+
+const faqs = [
+  {
+    question: 'Is the estimate really free?',
+    answer: 'Always. We measure, we talk, we give you a number. What happens next is up to you.',
+  },
+  {
+    question: 'How long does it take?',
+    answer: '[TYPICAL INSTALL TIME]. Long enough to do it properly.',
+  },
+  {
+    question: 'Do you move the furniture?',
+    answer: 'Yes. We handle the heavy lifting and put everything back where we found it.',
+  },
+  {
+    question: 'Can I take samples home?',
+    answer: 'Please do. See how it looks in your own light before you commit to anything.',
+  },
+];
+---
+
+<Base title="Get a free estimate | Shag">
+  <section class="section intro">
+    <div class="wrap stack">
+      <span class="label text-accent">Free estimate</span>
+      <h1 class="display-l">Let's get you measured.</h1>
+      <p class="body-l text-secondary measure">
+        Tell us a little about what you want. We'll come over, size things up and give you a straight
+        price. No pressure, no strings.
+      </p>
+    </div>
+  </section>
+
+  <section class="section main">
+    <div class="wrap layout">
+      <form class="form">
+        <div class="grid-2">
+          <Field label="Your name" name="name" />
+          <Field label="Phone" name="phone" type="tel" />
+        </div>
+        <Field label="Email" name="email" type="email" />
+        <fieldset>
+          <legend>What are you into?</legend>
+          <div class="options">
+            {interests.map((i) => <Checkbox label={i} name="interest" value={i} />)}
+          </div>
+        </fieldset>
+        <Field label="Which rooms?" name="rooms" />
+        <Field label="Anything we should know before we come over?" name="notes" multiline />
+        <button class="submit" type="button">Request my free estimate</button>
+        <p class="body-s text-secondary">We'll call you back within [RESPONSE TIME].</p>
+      </form>
+
+      <aside class="stack">
+        <h2 class="heading-m">Or come feel it in person.</h2>
+        <p class="body-m text-secondary">
+          The showroom is open and the samples don't mind being handled. Shoes optional.
+        </p>
+        <p class="body-m">[STREET ADDRESS]<br />[CITY, STATE]<br />[PHONE]</p>
+        <p class="body-m">[SHOWROOM HOURS]</p>
+        <Photo note="Map" height={260} tone="alt" />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap stack-lg">
+      <h2 class="heading-l">Things people ask first.</h2>
+      <div>
+        {faqs.map((f) => <FaqItem {...f} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-bottom: var(--spacing-xl);
+  }
+  .main {
+    padding-top: 0;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: var(--spacing-xs);
+    font: 500 16px / 1 var(--font-body);
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-md);
+  }
+  .submit {
+    align-self: flex-start;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-highlight);
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: 700 16px / 1 var(--font-body);
+    letter-spacing: 0.02em;
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

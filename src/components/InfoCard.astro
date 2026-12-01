@@ -1,0 +1,20 @@
+---
+const { title, body } = Astro.props;
+---
+
+<div class="info">
+  <h3 class="heading-s">{title}</h3>
+  <p class="body-m text-secondary">{body}</p>
+</div>
+
+<style>
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg) var(--spacing-md);
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+</style>

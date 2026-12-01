@@ -1,0 +1,50 @@
+---
+import Button from './Button.astro';
+---
+
+<header class="nav">
+  <a class="logo" href="/">Shag</a>
+  <nav class="links" aria-label="Main">
+    <a href="/what-we-lay/#carpet">Carpet</a>
+    <a href="/what-we-lay/#flooring">Flooring</a>
+    <a href="/what-we-lay/#shutters">Shutters</a>
+    <a href="/#work">Our work</a>
+  </nav>
+  <Button href="/estimate/">Get a free estimate</Button>
+</header>
+
+<style>
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-md) clamp(20px, 5.5vw, var(--spacing-page));
+    background: var(--color-bg-page);
+  }
+  .logo {
+    font: 900 34px / 1.1 var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--color-text-accent);
+    text-decoration: none;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm) var(--spacing-lg);
+  }
+  .links a {
+    font: 500 16px / 1 var(--font-body);
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .links {
+      order: 3;
+      width: 100%;
+    }
+  }
+</style>

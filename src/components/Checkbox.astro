@@ -1,0 +1,24 @@
+---
+const { label, name, value } = Astro.props;
+---
+
+<label class="check">
+  <input type="checkbox" name={name} value={value} />
+  <span>{label}</span>
+</label>
+
+<style>
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-height: 44px;
+    font: 400 17px / 1.5 var(--font-body);
+  }
+  input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--orange);
+  }
+</style>
