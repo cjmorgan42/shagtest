@@ -33,7 +33,7 @@ const { title, description = 'Carpet, flooring and shutters. Expertly laid since
     <script is:inline>
       // Adds "is-in" to anything marked data-reveal once it scrolls into view.
       (function () {
-        var els = document.querySelectorAll('[data-reveal]');
+        var els = document.querySelectorAll('[data-reveal], main h1, main h2, .rise');
         if (!('IntersectionObserver' in window)) {
           els.forEach(function (el) {
             el.classList.add('is-in');
